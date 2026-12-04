@@ -1,13 +1,6 @@
 {
   "outbox": [
     {
-      "id": "6a7ff69027f5466a8bbbcbaa42c7c5ba",
-      "channel": "feishu",
-      "text": "【Alpha123 新增】ELSA\n栏目：今日空投\n项目名称：HeyElsa\n日期：2026-12-04\n时间（北京时间）：18:00\n积分门槛：250\n阶段：1\n状态：announced\n类型：grab\n合约地址：0x29cc30f9d113b356ce408667aa6433589cecbdca\n链 ID：8453\n每份数量：353/413/1251\n\n检测时间：2026-12-04 18:15:21（北京时间）\n来源：https://alpha123.uk/zh/",
-      "attempts": 0,
-      "due": 0
-    },
-    {
       "id": "3a2b77d1492344dfa46a2d8670c5bbe6",
       "channel": "dingtalk",
       "text": "【Alpha123 新增】ELSA\n栏目：今日空投\n项目名称：HeyElsa\n日期：2026-12-04\n时间（北京时间）：18:00\n积分门槛：250\n阶段：1\n状态：announced\n类型：grab\n合约地址：0x29cc30f9d113b356ce408667aa6433589cecbdca\n链 ID：8453\n每份数量：353/413/1251\n\n检测时间：2026-12-04 18:15:21（北京时间）\n来源：https://alpha123.uk/zh/",
