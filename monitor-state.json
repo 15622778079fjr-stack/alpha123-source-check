@@ -1,13 +1,5 @@
 {
-  "outbox": [
-    {
-      "id": "8e48eadce809423bae8f321d09090fa7",
-      "channel": "dingtalk",
-      "text": "【Alpha123 新增】STRN\n栏目：空投预告\n项目名称：Saturn\n日期：2026-12-09\n阶段：1\n状态：announced\n\n检测时间：2026-12-08 13:03:37（北京时间）\n来源：https://alpha123.uk/zh/",
-      "attempts": 0,
-      "due": 0
-    }
-  ],
+  "outbox": [],
   "snapshot": {
     "STRN|phase=1": {
       "section": "空投预告",
