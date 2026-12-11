@@ -1,13 +1,5 @@
 {
-  "outbox": [
-    {
-      "id": "c53d8a38d10c4770862e9ed7857fa5e8",
-      "channel": "dingtalk",
-      "text": "【Alpha123 新增】ARIA\n栏目：今日空投\n项目名称：ARIA\n日期：2026-12-11\n时间（北京时间）：19:00\n积分门槛：245\n阶段：1\n状态：announced\n类型：grab\n合约地址：0x5d3a12c42e5372b2cc3264ab3cdcf660a1555238\n链 ID：56\n空投份数（约）：1.2万份\n每份数量：172\n\n检测时间：2026-12-11 18:56:51（北京时间）\n来源：https://alpha123.uk/zh/",
-      "attempts": 0,
-      "due": 0
-    }
-  ],
+  "outbox": [],
   "snapshot": {
     "ARIA|phase=1": {
       "section": "今日空投",
