@@ -1,13 +1,5 @@
 {
-  "outbox": [
-    {
-      "id": "204cffb3ebef4a17b03fbf6e51509e04",
-      "channel": "dingtalk",
-      "text": "【Alpha123 移除】O\n栏目：今日空投\n项目名称：O\n日期：2026-12-18\n时间（北京时间）：18:00\n积分门槛：240\n阶段：1\n状态：announced\n类型：grab\n合约地址：0x500a02a20b0b0a3f3efccfc0559543f5743bd1c4\n链 ID：56\n空投份数（约）：8928份\n每份数量：35\n\n检测时间：2026-12-19 07:40:21（北京时间）\n来源：https://alpha123.uk/zh/",
-      "attempts": 0,
-      "due": 0
-    }
-  ],
+  "outbox": [],
   "snapshot": {},
   "last_check": "2026-12-19 07:40:21"
 }
