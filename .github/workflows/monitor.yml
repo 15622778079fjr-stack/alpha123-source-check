@@ -1,11 +1,11 @@
-name: Alpha123 dual notifications
+name: Alpha123 Feishu notifications
 on:
   schedule:
     - cron: '2-57/5 * * * *'
   workflow_dispatch:
     inputs:
       send_test:
-        description: Send a test to both channels
+        description: Send a test to Feishu only
         type: boolean
         default: false
 permissions:
@@ -24,7 +24,6 @@ jobs:
       - name: Monitor and deliver
         env:
           FEISHU_WEBHOOK: ${{ secrets.FEISHU_WEBHOOK }}
-          DINGTALK_WEBHOOK: ${{ secrets.DINGTALK_WEBHOOK }}
           SEND_TEST: ${{ inputs.send_test }}
         shell: bash
         run: |
@@ -110,28 +109,32 @@ jobs:
                   git('commit', '-m', 'Persist monitor snapshot and delivery queue')
                   git('push', 'origin', 'HEAD:main')
           def enqueue(state, text):
-              for channel in ('feishu', 'dingtalk'):
+              for channel in ('feishu',):
                   state['outbox'].append({'id': uuid.uuid4().hex, 'channel': channel, 'text': text, 'attempts': 0, 'due': 0})
           def deliver(channel, text):
-              url = os.environ['FEISHU_WEBHOOK' if channel == 'feishu' else 'DINGTALK_WEBHOOK']
-              prefix = 'https://open.feishu.cn/open-apis/bot/v2/hook/' if channel == 'feishu' else 'https://oapi.dingtalk.com/robot/send?access_token='
+              if channel != 'feishu':
+                  raise ValueError('Notification channel disabled')
+              url = os.environ['FEISHU_WEBHOOK']
+              prefix = 'https://open.feishu.cn/open-apis/bot/v2/hook/'
               if not url.startswith(prefix):
                   raise ValueError('Missing or invalid channel secret')
-              body = {'msg_type': 'text', 'content': {'text': text}} if channel == 'feishu' else {'msgtype': 'text', 'text': {'content': text}}
+              body = {'msg_type': 'text', 'content': {'text': text}}
               response = fetch(url, body)
-              if response.get('code' if channel == 'feishu' else 'errcode') not in (0, '0'):
+              if response.get('code') not in (0, '0'):
                   raise ValueError('Bot rejected message')
           def main():
-              for key in ('FEISHU_WEBHOOK', 'DINGTALK_WEBHOOK'):
+              for key in ('FEISHU_WEBHOOK',):
                   if not os.environ.get(key):
                       raise ValueError('Missing notification secret')
               state = json.loads(STATE.read_text(encoding='utf-8')) if STATE.exists() else {'outbox': []}
+              # Discard disabled-channel retries as well as stopping new deliveries.
+              state['outbox'] = [row for row in state.get('outbox', []) if row.get('channel') == 'feishu']
               failed = False
               try:
                   current = snapshot(fetch('https://alpha123.uk/api/data?fresh=1'))
                   events = differences(state['snapshot'], current) if 'snapshot' in state else []
                   if 'snapshot' not in state or os.environ.get('SEND_TEST') == 'true':
-                      enqueue(state, '【Alpha123 云端监控测试】\n飞书和钉钉双通道测试。\n已成功获取网站数据，计划每 5 分钟检查（平台可能延迟）。\n不依赖电脑开机或 Codex 在线。\n发送时间：' + bj() + '（北京时间）')
+                      enqueue(state, '【Alpha123 云端监控测试】\n当前仅推送飞书，钉钉推送已关闭。\n已成功获取网站数据，计划每 5 分钟检查（平台可能延迟）。\n不依赖电脑开机或 Codex 在线。\n发送时间：' + bj() + '（北京时间）')
                   for event in events:
                       enqueue(state, message(event))
                   state['snapshot'], state['last_check'] = current, bj()
