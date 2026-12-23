@@ -1,5 +1,33 @@
 {
-  "outbox": [],
-  "snapshot": {},
-  "last_check": "2026-12-23 15:46:10"
+  "outbox": [
+    {
+      "id": "3a196c6934b245e7b64c08461d7cc343",
+      "channel": "feishu",
+      "text": "【Alpha123 新增】DGAI\n栏目：今日空投\n项目名称：DGAI\n日期：2026-12-23\n时间（北京时间）：18:00\n积分门槛：240\n阶段：1\n状态：announced\n类型：grab\n合约地址：0x10d4183389e99233db3cc981c43443ebd28ebd5e\n链 ID：56\n空投份数（约）：1.2万份\n每份数量：43\n\n检测时间：2026-12-23 23:15:13（北京时间）\n来源：https://alpha123.uk/zh/",
+      "attempts": 0,
+      "due": 0
+    }
+  ],
+  "snapshot": {
+    "DGAI|phase=1": {
+      "section": "今日空投",
+      "record": {
+        "token": "DGAI",
+        "name": "DGAI",
+        "date": "2026-12-23",
+        "time": "18:00",
+        "points": "240",
+        "amount": "43",
+        "total_amount": "499961",
+        "phase": 1,
+        "status": "announced",
+        "type": "grab",
+        "created_timestamp": 1798019456,
+        "updated_timestamp": 1798020030,
+        "contract_address": "0x10d4183389e99233db3cc981c43443ebd28ebd5e",
+        "chain_id": "56"
+      }
+    }
+  },
+  "last_check": "2026-12-23 23:15:13"
 }
