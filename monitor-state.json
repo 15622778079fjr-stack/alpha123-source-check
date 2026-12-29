@@ -1,13 +1,5 @@
 {
-  "outbox": [
-    {
-      "id": "e52a946f3a204d118e8360f86cdf3d13",
-      "channel": "feishu",
-      "text": "【Alpha123 新增】COAI\n栏目：今日空投\n项目名称：COAI\n日期：2026-12-29\n时间（北京时间）：18:00\n积分门槛：245\n阶段：1\n状态：announced\n类型：grab\n合约地址：0x0a8d6c86e1bce73fe4d0bd531e1a567306836ea5\n链 ID：56\n空投份数（约）：1.2万份\n每份数量：194\n\n检测时间：2026-12-29 19:44:26（北京时间）\n来源：https://alpha123.uk/zh/",
-      "attempts": 0,
-      "due": 0
-    }
-  ],
+  "outbox": [],
   "snapshot": {
     "COAI|phase=1": {
       "section": "今日空投",
