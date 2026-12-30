@@ -1,25 +1,13 @@
 {
-  "outbox": [],
-  "snapshot": {
-    "COLLECT|phase=1": {
-      "section": "今日空投",
-      "record": {
-        "token": "COLLECT",
-        "name": "COLLECT",
-        "date": "2026-12-30",
-        "time": "18:00",
-        "points": "241",
-        "amount": "1001",
-        "total_amount": "11666655",
-        "phase": 1,
-        "status": "announced",
-        "type": "grab",
-        "created_timestamp": 1798623728,
-        "updated_timestamp": 1798624842,
-        "contract_address": "0x4b3d30992f003c8167699735f5ab2831b2a087d3",
-        "chain_id": "56"
-      }
+  "outbox": [
+    {
+      "id": "1d4397c6678e4940990b0bd34283fe2e",
+      "channel": "feishu",
+      "text": "【Alpha123 移除】COLLECT\n栏目：今日空投\n项目名称：COLLECT\n日期：2026-12-30\n时间（北京时间）：18:00\n积分门槛：241\n阶段：1\n状态：announced\n类型：grab\n合约地址：0x4b3d30992f003c8167699735f5ab2831b2a087d3\n链 ID：56\n空投份数（约）：1.2万份\n每份数量：1001\n\n检测时间：2026-12-31 05:38:33（北京时间）\n来源：https://alpha123.uk/zh/",
+      "attempts": 0,
+      "due": 0
     }
-  },
-  "last_check": "2026-12-30 23:29:41"
+  ],
+  "snapshot": {},
+  "last_check": "2026-12-31 05:38:33"
 }
